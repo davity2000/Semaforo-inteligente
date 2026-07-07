@@ -1,0 +1,65 @@
+#include <Adafruit_LiquidCrystal.h>
+#include <LiquidCrystal_I2C.h>
+#include <Wire.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// Pines de los LEDs (ajustar según el circuito real)
+int pinRojo = 13;
+int pinAmarillo = 8;
+int pinVerde = 7;
+
+void setup() {
+  Serial.begin(9600);
+
+  // Configurar los pines de los LEDs como salida
+  pinMode(pinRojo, OUTPUT);
+  pinMode(pinAmarillo, OUTPUT);
+  pinMode(pinVerde, OUTPUT);
+
+  // Iniciar el LCD
+  lcd.init();
+  lcd.backlight();
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Davity Te gano nacho");
+  lcd.setCursor(0, 1);
+  lcd.print("Nacho perdio");
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+  
+  // Fase ROJA
+  digitalWrite(pinVerde, LOW);
+  digitalWrite(pinAmarillo, LOW);
+  digitalWrite(pinRojo, HIGH);
+  lcd.setCursor(0, 0);
+  lcd.print("Espera sentado      ");
+  delay(6000);
+  
+  // Fase AMARILLA
+  digitalWrite(pinVerde, LOW);
+  digitalWrite(pinAmarillo, HIGH);
+  digitalWrite(pinRojo, LOW);
+  lcd.setCursor(0, 0);
+  lcd.print("     ");
+  delay(5000);
+  
+  // Fase VERDE
+  digitalWrite(pinVerde, HIGH);
+  digitalWrite(pinAmarillo, LOW);
+  digitalWrite(pinRojo, LOW);
+  lcd.setCursor(0, 0);
+  lcd.print("quedate quieto    ");
+  delay(6000);
+}
+
+Respuestas
+¿Qué función cumple el bus I2C?
+Su función principal es simplificar las conexiones dentro de un circuito, permitiendo que un cerebro central (como un Arduino) controle múltiples dispositivos hablándole a cada uno por separado mediante una dirección única.
+¿Qué ventajas tiene frente a una pantalla LCD convencional? 
+La gran ventaja del I2C frente a una pantalla LCD convencional es el enorme ahorro de cables y pines en tu microcontrolador. Mientras que una conexión tradicional (paralelo) te obliga a soldar y conectar entre 6 y 10 cables directos.
+¿Qué dificultades encontraron al desarrollar el proyecto? 
+Lo que mas me costo en este proyecto fue la configuración de la pantalla.
